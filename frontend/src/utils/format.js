@@ -1,4 +1,8 @@
-const OFFLINE_MESSAGE = 'Cannot reach the SmartRent API server. Make sure FastAPI is running.'
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+
+const OFFLINE_MESSAGE = API_BASE
+  ? `Cannot reach the SmartRent API at ${API_BASE}. Note: Render free instances can take ~30–50s to wake up.`
+  : 'Cannot reach the SmartRent API server. Make sure FastAPI is running.'
 
 export function formatINR(value) {
   if (typeof value !== 'number' || Number.isNaN(value)) return '—'
@@ -39,9 +43,10 @@ export function formatModelName(key) {
 }
 
 export async function apiRequest(url, options) {
+  const targetUrl = API_BASE && url.startsWith('/') ? `${API_BASE}${url}` : url
   let res
   try {
-    res = await fetch(url, options)
+    res = await fetch(targetUrl, options)
   } catch {
     throw new Error(OFFLINE_MESSAGE)
   }

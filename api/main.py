@@ -5,10 +5,10 @@ import uuid
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from api.config import DIST_DIR, get_cors_origins
+from api.config import DIST_DIR, get_cors_origin_regex, get_cors_origins
 from api.repositories.model_repository import ModelNotLoadedError
 from api.routes.prediction_routes import init_controller_state, router as prediction_router
 
@@ -37,6 +37,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_cors_origins(),
+    allow_origin_regex=get_cors_origin_regex(),
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
@@ -70,15 +71,17 @@ async def model_not_loaded_handler(_request: Request, exc: ModelNotLoadedError):
 
 app.include_router(prediction_router)
 
-# Only the built frontend is served, never the source folder or node_modules.
+# Only the built frontend is served when present (local unified mode).
+# On split Render + Vercel deployments, return clean API metadata on "/".
 if (DIST / "index.html").exists():
     app.mount("/", StaticFiles(directory=DIST, html=True), name="frontend")
 else:
     @app.get("/")
-    def frontend_not_built():
-        return HTMLResponse(
-            "<h1>Frontend not built</h1><p>Run <code>npm install</code> and "
-            "<code>npm run build</code> inside <code>frontend</code>, then restart. "
-            'API docs: <a href="/docs">/docs</a></p>',
-            status_code=503,
-        )
+    def api_root():
+        return {
+            "service": "SmartRent API",
+            "status": "ok",
+            "health": "/api/health",
+            "ready": "/api/ready",
+            "docs": "/docs",
+        }

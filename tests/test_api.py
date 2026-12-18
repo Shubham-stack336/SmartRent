@@ -187,6 +187,12 @@ def test_predict_newly_added_cities(city, locality):
     assert body["locality_listings"] > 10
 
 
+def test_vercel_cors_origin_allowed():
+    res = client.get("/api/health", headers={"Origin": "https://smartrent-ui.vercel.app"})
+    assert res.status_code == 200
+    assert res.headers.get("access-control-allow-origin") == "https://smartrent-ui.vercel.app"
+
+
 def test_source_files_are_not_served():
     for path in ("/static/package.json", "/package.json", "/node_modules/vite/package.json"):
         assert client.get(path).status_code == 404

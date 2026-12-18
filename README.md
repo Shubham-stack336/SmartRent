@@ -58,4 +58,16 @@ python -m ml.eda                 # charts in reports/eda
 (calibrated to cover about 80% of listings), rent per sq ft, and locality and city medians.
 Unknown city, locality, furnishing or property type returns 422, as does area outside 100-10000 sq ft.
 
+## Deployment (Render + Vercel)
+
+1. **Backend on Render** (`render.yaml` + `requirements-prod.txt`):
+   - Connect this GitHub repo as a **Web Service** (or Blueprint via `render.yaml`) on Render.
+   - Build Command: `pip install -r requirements-prod.txt`
+   - Start Command: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
+   - Health Check Path: `/api/health`
+2. **Frontend on Vercel** (`vercel.json` + `frontend/vercel.json`):
+   - Import the repo on Vercel (works with Root Directory set to `frontend` or `.`).
+   - Add Environment Variable `VITE_API_URL=https://<your-render-service>.onrender.com` and deploy.
+   - `*.vercel.app` origins are allowed automatically via `SMARTRENT_CORS_ORIGIN_REGEX`.
+
 Predictions are estimates only, not real market quotes.

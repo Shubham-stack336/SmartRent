@@ -17,12 +17,21 @@ DEFAULT_CORS_ORIGINS = [
     "http://127.0.0.1:8001",
 ]
 
+DEFAULT_CORS_ORIGIN_REGEX = r"^https://[a-zA-Z0-9-]+\.vercel\.app$"
+
 
 def get_cors_origins() -> list[str]:
     raw = os.getenv("SMARTRENT_CORS_ORIGINS", "")
     if not raw.strip():
         return DEFAULT_CORS_ORIGINS
-    return [origin.strip() for origin in raw.split(",") if origin.strip()]
+    return [origin.strip().rstrip("/") for origin in raw.split(",") if origin.strip()]
+
+
+def get_cors_origin_regex() -> str | None:
+    raw = os.getenv("SMARTRENT_CORS_ORIGIN_REGEX", "")
+    if raw.strip():
+        return raw.strip()
+    return DEFAULT_CORS_ORIGIN_REGEX
 
 
 MAX_BATCH_SIZE = int(os.getenv("SMARTRENT_MAX_BATCH_SIZE", "50"))
