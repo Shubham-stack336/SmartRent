@@ -115,3 +115,4 @@ fastapi==0.143.2
 uvicorn==0.54.0
 starlette==1.8.0
 pydantic==2.14.1
+pytest==9.1.1

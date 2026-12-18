@@ -1,0 +1,145 @@
+{
+  "rows": 7691,
+  "cols": 10,
+  "schema_ok": true,
+  "duplicate_rows": 0,
+  "cities": [
+    "Bangalore",
+    "Mumbai",
+    "Nagpur",
+    "New Delhi",
+    "Pune"
+  ],
+  "furnishing": [
+    "Furnished",
+    "Semi-Furnished",
+    "Unfurnished"
+  ],
+  "rent_mean": 54795.08282408009,
+  "rent_median": 28000.0,
+  "missing": {
+    "house_type": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "locality": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "city": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "area": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "beds": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "bathrooms": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "balconies": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "furnishing": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "area_rate": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "rent": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    }
+  },
+  "outliers_iqr": {
+    "rent": {
+      "count": 713,
+      "pct": 9.27,
+      "q1": 15000.0,
+      "q3": 57000.0,
+      "iqr": 42000.0,
+      "lower_fence": -48000.0,
+      "upper_fence": 120000.0,
+      "min": 1000.0,
+      "max": 2700000.0,
+      "p99": 430000.0
+    },
+    "area": {
+      "count": 490,
+      "pct": 6.37,
+      "q1": 600.0,
+      "q3": 1300.0,
+      "iqr": 700.0,
+      "lower_fence": -450.0,
+      "upper_fence": 2350.0,
+      "min": 2.0,
+      "max": 70000.0,
+      "p99": 4431.000000000004
+    },
+    "beds": {
+      "count": 17,
+      "pct": 0.22,
+      "q1": 1.0,
+      "q3": 3.0,
+      "iqr": 2.0,
+      "lower_fence": -2.0,
+      "upper_fence": 6.0,
+      "min": 1.0,
+      "max": 10.0,
+      "p99": 5.0
+    },
+    "bathrooms": {
+      "count": 19,
+      "pct": 0.25,
+      "q1": 1.0,
+      "q3": 3.0,
+      "iqr": 2.0,
+      "lower_fence": -2.0,
+      "upper_fence": 6.0,
+      "min": 0.0,
+      "max": 10.0,
+      "p99": 5.0
+    },
+    "balconies": {
+      "count": 13,
+      "pct": 0.17,
+      "q1": 0.0,
+      "q3": 2.0,
+      "iqr": 2.0,
+      "lower_fence": -3.0,
+      "upper_fence": 5.0,
+      "min": 0.0,
+      "max": 10.0,
+      "p99": 4.0
+    }
+  },
+  "leaky_columns": [
+    "area_rate"
+  ],
+  "safe_feature_candidates": [
+    "locality",
+    "city",
+    "area",
+    "beds",
+    "bathrooms",
+    "balconies",
+    "furnishing"
+  ],
+  "charts": {
+    "rent_distribution": "reports/eda/rent_distribution.png",
+    "rent_by_city": "reports/eda/rent_by_city.png",
+    "area_vs_rent": "reports/eda/area_vs_rent.png",
+    "rent_by_furnishing": "reports/eda/rent_by_furnishing.png",
+    "missing_and_outliers": "reports/eda/missing_and_outliers.png"
+  },
+  "outlier_decision": "Phase 2 me rent ke extreme outliers (IQR / p99) ko train-split ke BAAD handle karenge \u2014 either winsorize (cap) ya drop. Reason: luxury listings model ko skew karte hain. area < 100 ya unrealistic huge area bhi filter.",
+  "disclaimer": "Predictions are estimates only, not real market quotes or brokerage advice."
+}
