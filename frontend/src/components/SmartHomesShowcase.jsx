@@ -29,7 +29,7 @@ const FEATURED_RESIDENCE = {
 
 const CURATED_HOMES = [
   {
-    id: 'mumbai-bandra',
+    id: 'mumbai-andheri',
     badge: 'Smart Ready',
     title: 'Sunlit 2 BHK Studio',
     city: 'Mumbai',
@@ -40,7 +40,7 @@ const CURATED_HOMES = [
     bathrooms: 2,
     balconies: 1,
     artwork: 'sunlit',
-    highlight: 'Smart Lock',
+    feature: 'Smart Lock',
   },
   {
     id: 'bangalore-whitefield',
@@ -54,7 +54,7 @@ const CURATED_HOMES = [
     bathrooms: 3,
     balconies: 2,
     artwork: 'loft',
-    highlight: 'EV Parking',
+    feature: 'EV Parking',
   },
   {
     id: 'pune-kharadi',
@@ -68,12 +68,12 @@ const CURATED_HOMES = [
     bathrooms: 2,
     balconies: 1,
     artwork: 'minimal',
-    highlight: 'Green Balcony',
+    feature: 'Green Balcony',
   },
   {
     id: 'delhi-saket',
     badge: 'Smart Ready',
-    title: 'Arched Park Residence',
+    title: 'Parkview 2 BHK Residence',
     city: 'New Delhi',
     locality: 'Saket',
     property_type: 'Flat',
@@ -81,8 +81,8 @@ const CURATED_HOMES = [
     beds: 2,
     bathrooms: 2,
     balconies: 1,
-    artwork: 'sunlit',
-    highlight: 'South Facing',
+    artwork: 'parkview',
+    feature: 'Park Facing',
   },
   {
     id: 'hyderabad-kondapur',
@@ -95,8 +95,8 @@ const CURATED_HOMES = [
     beds: 2,
     bathrooms: 2,
     balconies: 1,
-    artwork: 'loft',
-    highlight: 'Fiber Ready',
+    artwork: 'terrace',
+    feature: 'Fiber Ready',
   },
   {
     id: 'chennai-velachery',
@@ -109,8 +109,8 @@ const CURATED_HOMES = [
     beds: 2,
     bathrooms: 2,
     balconies: 1,
-    artwork: 'minimal',
-    highlight: 'Solar Backup',
+    artwork: 'coastal',
+    feature: 'Panoramic View',
   },
   {
     id: 'kolkata-newtown',
@@ -123,8 +123,8 @@ const CURATED_HOMES = [
     beds: 2,
     bathrooms: 2,
     balconies: 1,
-    artwork: 'sunlit',
-    highlight: 'Club Access',
+    artwork: 'lakeside',
+    feature: 'Lake View',
   },
   {
     id: 'ahmedabad-bopal',
@@ -137,8 +137,8 @@ const CURATED_HOMES = [
     beds: 3,
     bathrooms: 2,
     balconies: 2,
-    artwork: 'minimal',
-    highlight: 'Gated Calm',
+    artwork: 'courtyard',
+    feature: 'Gated Calm',
   },
   {
     id: 'nagpur-mihan',
@@ -151,8 +151,8 @@ const CURATED_HOMES = [
     beds: 2,
     bathrooms: 2,
     balconies: 2,
-    artwork: 'loft',
-    highlight: 'Quiet Zone',
+    artwork: 'horizon',
+    feature: 'Quiet Zone',
   },
 ]
 
@@ -177,6 +177,7 @@ export default function SmartHomesShowcase({
   onOpenTab,
 }) {
   const [furnishedMode, setFurnishedMode] = useState(true)
+  const [showAllCities, setShowAllCities] = useState(false)
   const [savedIds, setSavedIds] = useState(loadSavedIds)
   const [estimateState, setEstimateState] = useState({ key: '', map: {} })
 
@@ -230,13 +231,14 @@ export default function SmartHomesShowcase({
   }, [options, selectedCityFilter, verifiedListings])
 
   const visibleListings = useMemo(() => {
-    if (!selectedCityFilter) return verifiedListings
-    return verifiedListings.filter((home) => home.city === selectedCityFilter)
-  }, [verifiedListings, selectedCityFilter])
+    if (selectedCityFilter) {
+      return verifiedListings.filter((home) => home.city === selectedCityFilter)
+    }
+    return showAllCities ? verifiedListings : verifiedListings.slice(0, 3)
+  }, [verifiedListings, selectedCityFilter, showAllCities])
 
   const estimateKey = `${activeFurnishing}|${featuredHome.id}|${verifiedListings.length}`
 
-  // Fetch live ML predictions for featured + curated listings in one vectorized batch call
   useEffect(() => {
     if (!options || verifiedListings.length === 0) return
 
@@ -309,12 +311,12 @@ export default function SmartHomesShowcase({
       {/* HERO SECTION */}
       <section className="grid items-center gap-10 pt-2 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-teal-600" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-indigo-500" />
             Zero Brokerage · {totalCities} Indian Metro Cities
           </span>
 
-          <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.4rem] lg:leading-[1.06]">
+          <h1 className="mt-5 font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05]">
             Renting,
             <br />
             made effortless.
@@ -337,7 +339,7 @@ export default function SmartHomesShowcase({
             <button
               type="button"
               onClick={() => onOpenTab('estimator')}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-white/85 px-5 py-3 text-sm font-semibold text-slate-800 shadow-2xs backdrop-blur-md transition hover:border-slate-300 hover:bg-white"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-5 py-3 text-sm font-semibold text-slate-800 shadow-2xs backdrop-blur-md transition hover:border-slate-300 hover:bg-white"
             >
               <span>Open Rent Estimator</span>
             </button>
@@ -346,11 +348,11 @@ export default function SmartHomesShowcase({
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500">
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheckIcon className="h-4 w-4 text-teal-700" />
-              AI-Calibrated Rents
+              100% Verified
             </span>
             <span className="inline-flex items-center gap-1.5">
               <SparklesIcon className="h-4 w-4 text-teal-700" />
-              {modelInfo ? `R² ${modelInfo.r2.toFixed(2)} Accuracy` : 'Instant Benchmarks'}
+              {modelInfo ? `R² ${modelInfo.r2.toFixed(2)} AI Model` : 'Instant Benchmarks'}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <LockIcon className="h-4 w-4 text-teal-700" />
@@ -367,7 +369,7 @@ export default function SmartHomesShowcase({
 
               {/* Top pills */}
               <div className="absolute top-3 right-3 left-3 flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-slate-800 shadow-xs backdrop-blur-md">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/92 px-3 py-1 text-[11px] font-semibold text-slate-800 shadow-xs backdrop-blur-md">
                   <SparklesIcon className="h-3.5 w-3.5 text-teal-700" />
                   {featuredHome.badge}
                 </span>
@@ -376,7 +378,7 @@ export default function SmartHomesShowcase({
                   type="button"
                   aria-label="Save featured home"
                   onClick={() => toggleSaved(featuredHome.id)}
-                  className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/90 shadow-xs backdrop-blur-md transition hover:scale-105 ${
+                  className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/92 shadow-xs backdrop-blur-md transition hover:scale-105 ${
                     savedIds.includes(featuredHome.id) ? 'text-rose-500' : 'text-slate-600'
                   }`}
                 >
@@ -415,14 +417,14 @@ export default function SmartHomesShowcase({
                 <span>
                   {featuredHome.beds} BHK · {featuredHome.area.toLocaleString('en-IN')} sq ft
                 </span>
-                <span className="hidden sm:inline">• {activeFurnishing}</span>
+                <span className="hidden sm:inline">• {featuredHome.tag}</span>
               </div>
               <button
                 type="button"
                 onClick={() => handleInspectHome(featuredHome)}
-                className="inline-flex cursor-pointer items-center gap-1 font-semibold text-teal-700 transition hover:text-teal-900"
+                className="inline-flex cursor-pointer items-center gap-1 font-semibold text-indigo-600 transition hover:text-indigo-800"
               >
-                <span>Inspect Estimate</span>
+                <span>Open Estimator</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -434,7 +436,7 @@ export default function SmartHomesShowcase({
       <section className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[11px] font-bold tracking-widest text-teal-700 uppercase">
+            <p className="text-[11px] font-bold tracking-widest text-indigo-600 uppercase">
               SMART RENT OS
             </p>
             <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
@@ -442,7 +444,7 @@ export default function SmartHomesShowcase({
             </h2>
           </div>
           <p className="text-xs text-slate-500">
-            Interactive controls: toggle furnishing mode to recalibrate live rents
+            Try the interactive furnishing toggle below
           </p>
         </div>
 
@@ -460,7 +462,7 @@ export default function SmartHomesShowcase({
               </p>
             </div>
             <div className="mt-5 flex items-center justify-between border-t border-slate-200/70 pt-3 text-xs">
-              <span className="font-semibold text-teal-700">
+              <span className="font-semibold text-indigo-600">
                 {modelInfo
                   ? `Status: R² ${modelInfo.r2.toFixed(3)} Verified`
                   : 'Status: Model Verified'}
@@ -468,7 +470,7 @@ export default function SmartHomesShowcase({
               <button
                 type="button"
                 onClick={() => onOpenTab('insights')}
-                className="cursor-pointer font-semibold text-slate-700 hover:text-teal-800"
+                className="cursor-pointer font-semibold text-slate-600 hover:text-indigo-700"
               >
                 Metrics →
               </button>
@@ -545,7 +547,7 @@ export default function SmartHomesShowcase({
       <section id="curated-homes" className="space-y-5 scroll-mt-24">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[11px] font-bold tracking-widest text-teal-700 uppercase">
+            <p className="text-[11px] font-bold tracking-widest text-indigo-600 uppercase">
               CURATED HOMES
             </p>
             <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
@@ -553,9 +555,20 @@ export default function SmartHomesShowcase({
             </h2>
           </div>
 
-          <span className="text-xs font-semibold text-slate-500 tabular-nums">
-            {visibleListings.length} Verified Listings · {activeFurnishing}
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-semibold text-slate-500 tabular-nums">
+              {visibleListings.length} of {verifiedListings.length} Verified Listings
+            </span>
+            {!selectedCityFilter && verifiedListings.length > 3 && (
+              <button
+                type="button"
+                onClick={() => setShowAllCities((prev) => !prev)}
+                className="cursor-pointer rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-2xs transition hover:border-slate-300 hover:bg-slate-50"
+              >
+                {showAllCities ? 'Show Top 3' : `View All ${totalCities} Cities`}
+              </button>
+            )}
+          </div>
         </div>
 
         {/* City filter chips */}
@@ -563,14 +576,17 @@ export default function SmartHomesShowcase({
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
-              onClick={() => onSelectCityFilter('')}
+              onClick={() => {
+                onSelectCityFilter('')
+                setShowAllCities(false)
+              }}
               className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 selectedCityFilter === ''
                   ? 'bg-slate-900 text-white shadow-xs'
-                  : 'border border-slate-200 bg-white/80 text-slate-700 hover:bg-white'
+                  : 'border border-slate-200 bg-white/85 text-slate-700 hover:bg-white'
               }`}
             >
-              All {options.cities.length} Cities
+              Featured
             </button>
             {options.cities.map((c) => {
               const active = selectedCityFilter === c
@@ -582,7 +598,7 @@ export default function SmartHomesShowcase({
                   className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                     active
                       ? 'bg-slate-900 text-white shadow-xs'
-                      : 'border border-slate-200 bg-white/80 text-slate-700 hover:bg-white'
+                      : 'border border-slate-200 bg-white/85 text-slate-700 hover:bg-white'
                   }`}
                 >
                   {c}
@@ -610,14 +626,14 @@ export default function SmartHomesShowcase({
                       className="h-full w-full transition duration-500 group-hover:scale-103"
                     />
                     <div className="absolute top-2.5 right-2.5 left-2.5 flex items-center justify-between">
-                      <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-slate-800 shadow-2xs backdrop-blur-md">
+                      <span className="rounded-full bg-white/92 px-2.5 py-1 text-[11px] font-semibold text-slate-800 shadow-2xs backdrop-blur-md">
                         {home.badge}
                       </span>
                       <button
                         type="button"
                         aria-label={`Save ${home.title}`}
                         onClick={() => toggleSaved(home.id)}
-                        className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/90 shadow-2xs backdrop-blur-md transition hover:scale-105 ${
+                        className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/92 shadow-2xs backdrop-blur-md transition hover:scale-105 ${
                           saved ? 'text-rose-500' : 'text-slate-600'
                         }`}
                       >
@@ -639,21 +655,16 @@ export default function SmartHomesShowcase({
                     </div>
 
                     <p className="mt-1 text-xs text-slate-500">
-                      {home.locality}, {home.city} · {activeFurnishing} · {home.area} sq ft
+                      {home.locality}, {home.city} · {activeFurnishing} · {home.area} sq ft ·{' '}
+                      {home.feature}
                     </p>
-
-                    {est && (
-                      <p className="mt-1.5 text-[11px] text-slate-400 tabular-nums">
-                        80% Band: {formatINR(est.low)} – {formatINR(est.high)} · {formatINR(est.rent_per_sqft)}/sq ft
-                      </p>
-                    )}
                   </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => handleInspectHome(home)}
-                  className="mt-4 w-full cursor-pointer rounded-xl bg-slate-900 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800"
+                  className="mt-4 w-full cursor-pointer rounded-full bg-slate-900 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800"
                 >
                   Open in Estimator
                 </button>
